@@ -239,8 +239,8 @@ create_square_cover() {
   fi
 
   # Create square crop with ImageMagick
-  if have convert; then
-    convert "$input" -auto-orient -gravity center \
+  if have magick; then
+    magick "$input" -auto-orient -gravity center \
       -thumbnail "${SQUARE_SIZE}x${SQUARE_SIZE}^" \
       -extent "${SQUARE_SIZE}x${SQUARE_SIZE}" \
       -quality 90 "$output" && printf '%s' "$output" && return
